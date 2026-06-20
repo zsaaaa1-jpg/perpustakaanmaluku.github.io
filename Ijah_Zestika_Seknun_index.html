@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+  <title> PERPUSTAKAAN MALUKU</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; color: #d60b0b; margin: 0; padding: 0; background: #90bea3; }
+
+    .header_area .main_menu {
+      background: #fff; box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      position: sticky; top: 0; z-index: 999;
+    }
+    .navbar-nav .nav-link {
+      color: #643d3d !important; font-weight: 600; font-size: 0.9rem;
+      padding: 8px 16px !important; transition: color 0.3s;
+    }
+    .navbar-nav .nav-item.active .nav-link,
+    .navbar-nav .nav-link:hover { color: #861235 !important; }
+    .brand-text { font-weight: 800; color: #832530; font-size: 1rem; }
+    .brand-icon { color: #eff2f3; margin-right: 6px; }
+
+    .home_banner_area {
+      background: linear-gradient(rgba(10, 60, 41, 0.8), rgba(49, 57, 102, 0.9)),
+                  url('Perpustakaaan arsip.jpg.jpeg') center/cover no-repeat;
+      min-height: 460px; display: flex; align-items: center;
+    }
+    .banner_content p.subtitle {
+      color: #17c4738f; font-size: 0.9rem; letter-spacing: 4px; font-weight: 600; text-transform: uppercase;
+    }
+    .banner_content h2 { color: #fff; font-size: 2.8rem; font-weight: 800; line-height: 1.3; }
+    .banner_content p.desc { color: #ccc; font-size: 0.92rem; }
+    .btn-banner {
+      background: #17c4738f; color: #fff; padding: 13px 38px; border-radius: 30px;
+      font-weight: 700; text-decoration: none; display: inline-block; transition: 0.3s; border: 2px solid #b45aa5;
+    }
+    .btn-banner:hover { background: transparent; color: #b80b0b; text-decoration: none; }
+    .btn-banner-outline {
+      background: transparent; color: #fff; padding: 13px 38px; border-radius: 30px;
+      font-weight: 700; text-decoration: none; display: inline-block; transition: 0.3s;
+      border: 2px solid #fff; margin-left: 12px;
+    }
+    .btn-banner-outline:hover { background: #fff; color: #3d0c12; text-decoration: none; }
+
+    .main_title h2 { font-size: 1.65rem; font-weight: 800; color: #3d0c12; line-height: 1.4; }
+    .main_title h2::after {
+      content: ''; display: block; width: 55px; height: 4px;
+      background: #FFE6EC; border-radius: 2px; margin: 12px auto 0;
+    }
+    .main_title p { color: #777; font-size: 0.93rem; margin-top: 12px; }
+
+    .feature_area { background: #f3ebdb; padding: 90px 0; }
+    .single_feature {
+      background: #fff; border-radius: 14px; padding: 35px 25px; text-align: center;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.07); transition: 0.35s; height: 100%; margin-bottom: 30px;
+    }
+    .single_feature:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.13); }
+    .single_feature .icon { font-size: 2.8rem; color: #17c4738f; margin-bottom: 18px; }
+    .single_feature h4 { font-weight: 800; color: #3d0c12; font-size: 1rem; }
+    .single_feature p { color: #666; font-size: 0.87rem; line-height: 1.7; }
+
+    .popular_courses { padding: 90px 0; background: #fff; }
+    .single_course {
+      background: #fff; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08); transition: 0.35s; margin-bottom: 30px; height: 100%;
+    }
+    .single_course:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.14); }
+    .single_course .course_head img { width: 100%; height: 215px; object-fit: cover; }
+    .single_course .course_content { padding: 22px; }
+    .badge-blue {
+      background: #17c4738f; color: #fff; padding: 5px 14px;
+      border-radius: 20px; font-size: 0.77rem; font-weight: 700;
+    }
+    .badge-tag { color: #999; font-size: 0.82rem; margin-left: 8px; }
+    .single_course h4 a {
+      color: #3d0c12; font-size: 0.95rem; text-decoration: none;
+      font-weight: 700; display: block; margin: 10px 0 8px;
+    }
+    .single_course h4 a:hover { color: #17c4738f; }
+    .single_course p { font-size: 0.83rem; color: #666; line-height: 1.75; }
+    .course_meta { border-top: 1px solid #f0f0f0; padding-top: 12px; margin-top: 12px; }
+    .course_meta span { font-size: 0.8rem; color: #aaa; margin-right: 12px; }
+    .course_meta i { margin-right: 4px; color: #17c4738f; }
+
+    .registration_area {
+      background: linear-gradient(135deg, #2a0a0e 0%, #3d0c12 50%, #6b1b22 100%); padding: 90px 0;
+    }
+    .registration_area h1.stat-title { color: #fff; font-size: 1.55rem; font-weight: 800; margin-bottom: 10px; }
+    .registration_area p.stat-desc { color: #bbb; font-size: 0.88rem; margin-bottom: 30px; }
+    .clockinner { text-align: center; padding: 15px 10px; }
+    .clockinner .stat-num { color: #17c4738f; font-size: 2.1rem; font-weight: 800; display: block; line-height: 1; }
+    .clockinner .smalltext {
+      color: #ccc; font-size: 0.76rem; text-transform: uppercase;
+      letter-spacing: 1px; margin-top: 6px; display: block;
+    }
+    .register_form {
+      background: #fff; border-radius: 14px; padding: 32px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    .register_form h3 { color: #3d0c12; font-weight: 800; font-size: 1.2rem; margin-bottom: 5px; }
+    .register_form p.form-desc { color: #999; font-size: 0.87rem; margin-bottom: 22px; }
+    .form_area input {
+      width: 100%; border: 1px solid #e8e8e8; padding: 12px 16px; border-radius: 10px;
+      margin-bottom: 14px; font-size: 0.87rem; font-family: 'Poppins', sans-serif;
+      transition: border 0.3s; outline: none;
+    }
+    .form_area input:focus { border-color: #17c4738f; }
+    .primary-btn {
+      background: #17c4738f; color: #fff; border: none; padding: 13px 40px;
+      border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.3s;
+      font-size: 0.9rem; font-family: 'Poppins', sans-serif;
+    }
+    .primary-btn:hover { background: #17c4738f; }
+
+    .absensi_area { padding: 90px 0; background: #f3ebdb; }
+    .absensi-img { max-width: 100%; border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,0.18); }
+    .absensi-fallback {
+      background: #fff; border-radius: 14px; padding: 60px;
+      text-align: center; color: #ccc; box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+    }
+
+    .trainer_area { background: #fff; padding: 90px 0; }
+    .single-trainer { text-align: center; margin-bottom: 40px; }
+    .single-trainer .thumb img {
+      width: 155px; height: 155px; border-radius: 50%; object-fit: cover;
+      border: 5px solid #17c4738f; margin-bottom: 18px; box-shadow: 0 5px 20px rgba(184,134,11,0.3);
+    }
+    .single-trainer h4 { font-weight: 800; color: #3d0c12; font-size: 1rem; margin-bottom: 4px; }
+    .single-trainer .designation { color: #17c4738f; font-size: 0.82rem; margin-bottom: 8px; }
+    .single-trainer .social-links a { color: #bbb; margin: 0 6px; font-size: 0.95rem; transition: 0.3s; }
+    .single-trainer .social-links a:hover { color: #17c4738f; }
+
+    .testimonial_area { padding: 90px 0; background: #f3ebdb; }
+    .testi_item {
+      background: #fff; border-radius: 14px; padding: 32px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08); margin-bottom: 30px;
+    }
+    .testi_item img { border-radius: 10px; width: 100%; object-fit: cover; max-height: 230px; }
+    .testi_text h4 { font-weight: 800; color: #3d0c12; font-size: 1.05rem; margin-bottom: 14px; }
+    .testi_text p { color: #555; font-size: 0.87rem; line-height: 1.9; }
+
+    .info-list { list-style: none; padding: 0; margin: 0; }
+    .info-list li {
+      background: #f3ebdb; margin: 9px 0; padding: 13px 16px;
+      border-radius: 8px; border-left: 4px solid #17c4738f;
+      font-size: 0.86rem; color: #555; line-height: 1.75;
+    }
+
+    .sistem-info-text {
+      font-size: 0.87rem; color: #555; line-height: 2;
+      background: #f3ebdb; border-radius: 12px; padding: 28px;
+      border-left: 5px solid #17c4738f;
+    }
+    .sistem-info-text p { margin-bottom: 14px; }
+    .sistem-info-text p:last-child { margin-bottom: 0; }
+
+    .maps_area iframe {
+      width: 100%; height: 360px; border-radius: 12px; border: 0;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    footer { background: #8a1220; padding: 28px 0; }
+    footer p { color: #aaa; margin: 0; font-size: 0.88rem; }
+    footer a { color: #17c4738f; text-decoration: none; }
+    .footer-social a { color: #aaa; margin: 0 8px; font-size: 1.1rem; transition: 0.3s; }
+    .footer-social a:hover { color: #17c4738f; }
+
+    @media (max-width: 768px) {
+      .banner_content h2 { font-size: 1.8rem; }
+      .btn-banner-outline { margin-left: 0; margin-top: 12px; display: inline-block; }
+      .clockinner .stat-num { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header_area">
+    <div class="main_menu">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+          <a class="navbar-brand" href="#">
+            <span class="brand-icon"><i class="fas fa-book-open"></i></span>
+            <span class="brand-text"> PERPUSTAKAAN MALUKU</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item active"><a class="nav-link" href="#">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="#profil">Profil</a></li>
+              <li class="nav-item"><a class="nav-link" href="#sistem">Sistem</a></li>
+              <li class="nav-item"><a class="nav-link" href="#absensi">Absensi</a></li>
+              <li class="nav-item"><a class="nav-link" href="#kesimpulan">Kesimpulan</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="home_banner_area">
+    <div class="w-100">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="banner_content text-center">
+              <p class="subtitle">SISTEM INFORMASI PERPUSTAKAAN</p>
+              <h2 class="text-uppercase mt-4 mb-3">
+                DINAS PERPUSTAKAAN  &amp;<br> KEARSIPAN DAERAH KOTA AMBON
+</h2>
+<style>
+  .home_banner_area {
+    background: linear-gradient(rgba(10,20,60,0.80), rgba(10,20,60,0.90)),
+    url('Perpustakaan arsip.jpg.jpeg') center/cover no-repeat;
+    min-height: 460px; display: flex; align-items: center;
+  }
+</style>
+<p class="desc mb-5">
+              <p class="desc mb-5">
+                Penyusun: <strong style="color:#17c4738f;">Ijah Zestika Seknun</strong> &nbsp;|&nbsp; NIM: 240208007&nbsp;|&nbsp; Tugas: Analisis Berorientasi Objek
+              </p>
+              <a href="#profil" class="btn-banner">Lihat Profil</a>
+              <a href="#kesimpulan" class="btn-banner-outline">Kesimpulan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature_area" id="profil">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <div class="main_title">
+            <h2 class="mb-3">WELCOME TO WEBSITE SISTEM INFORMASI PERPUSTAKAAN</h2>
+            <p>Dinas Perpustakaan dan Kearsipan Daerah Kota Ambon &mdash; Provinsi Maluku</p>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-center mt-3">
+        <div class="col-lg-4 col-md-6">
+          <div class="single_feature">
+            <div class="icon"><i class="fas fa-university"></i></div>
+            <h4 class="mt-3 mb-2">PRODI</h4>
+            <p>SISTEM INFORMASI &mdash; SEMESTER 4 KELAS A</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="single_feature">
+            <div class="icon"><i class="fas fa-chalkboard-teacher"></i></div>
+            <h4 class="mt-3 mb-2">MATKUL / DOSEN PEMBIMBING</h4>
+            <p>Analisis Berorientasi Objek<br><strong>Hapsa Sopalatu,ST.M.M</strong></p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="single_feature">
+            <div class="icon"><i class="fas fa-user-graduate"></i></div>
+            <h4 class="mt-3 mb-2">NAMA / NIM</h4>
+            <p><strong>IJah Zestika Seknun</strong><br>240208007</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="popular_courses" id="sistem">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <div class="main_title"> 
+            <h2 class="mb-3">Profil &amp; Sistem Informasi Perpustakaan</h2>
+            <p>Berdasarkan kunjungan dan wawancara ke Dinas Perpustakaan dan Kearsipan Daerah Kota Ambon  || Provinsi Maluku</p>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-4">
+
+        <div class="col-lg-4 col-md-6">
+          <div class="single_course">
+            <div class="course_head">
+              <img src="Perpustakaan arsip.jpg.jpeg" alt="Perpustakaan arsip.jpg.jpeg"
+                onerror="this.src='https://via.placeholder.com/400x215?text=Foto+Gedung'"/>
+            </div>
+            <div class="course_content">
+              <span class="badge-blue">Profil</span>
+              <span class="badge-tag">Sejarah</span>
+              <h4><a href="#profil-detail">Profil Dinas Perpustakaan dan Kearsipan Daerah Kota Ambon</a></h4>
+              <p>Lembaga ini berawal dari Perpustakaan Negeri Ambon yang didirikan pada 1 Agustus 1956 berdasarkan Surat Keputusan Menteri Pendidikan, Pengajaran, dan Kebudayaan RI Nomor 46766/S tanggal 25 Juli 1956. Sejak berdiri, lembaga ini mengalami beberapa kali perubahan nama dan status kelembagaan — mulai dari Perpustakaan Wilayah Depdikbud (1978), Perpustakaan Daerah Maluku (1989), hingga Badan Perpustakaan dan Arsip Daerah Provinsi Maluku (2009). Status kelembagaannya kemudian ditingkatkan menjadi Dinas Perpustakaan dan Kearsipan Provinsi Maluku pada 3 Januari 2017, mengikuti Peraturan Pemerintah Nomor 18 Tahun 2016 tentang Perangkat Daerah, sejalan dengan penguatan otonomi daerah</p>
+              <div class="course_meta d-flex align-items-center">
+                <span><i class="fas fa-landmark"></i>Sejak 1 Agustus 1956</span>
+                <span><i class="fas fa-map-marker-alt"></i> Kota Ambon </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="single_course">
+            <div class="course_head">
+              <img src="INLiSlite versi.jpg" alt="INLiSlite versi"
+               onerror="this.src='https://via.placeholder.com/400x215?text=Foto+Sistem'"/>
+            </div>
+            <div class="course_content">
+              <span class="badge-blue">Sistem</span>
+              <span class="badge-tag">Digital</span>
+              <h4><a href="#sistem-detail">Sistem Informasi yang Digunakan</a></h4>
+              <p>Guna Mendukung digitalisasi layanan, Dinas Perpustakaan dan Arsip Daerah Kota Ambon telah menerapkan sistem otomasi perpustakaan  berbasis INLISLite, yang berperan sebagai platform digital utama dalam mengelola koleksi, data anggota, hingga transaksi peminjaman buku.</p>
+              <div class="course_meta d-flex align-items-center">
+                <span><i class="fas fa-cogs"></i>INLiSlite versi 3 </span>
+                <span><i class="fas fa-qrcode"></i><ul>
+    <li>Katalog digital standar MARC</li>
+    <li>Manajemen anggota & kartu anggota digital</li>
+    <li>Modul akuisisi/pengadaan koleksi</li>
+    <li>Kardeks terbitan berkala</li>
+    <li>Sirkulasi & transaksi peminjaman digital</li>
+    <li>Buku tamu digital</li>
+    <li>Back-office terpadu</li>
+    <li>Open source & gratis</li>
+  </ul> </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-3">
+          <div class="single_course">
+            <div class="course_head">
+              <img src="kunjungan.jpg.jpeg" alt="Absensi Kunjungan"
+                onerror="this.src='https://via.placeholder.com/400x215?text=Foto+Absensi'"/>
+            </div>
+            <div class="course_content">
+              <span class="badge-blue">Absensi</span>
+              <span class="badge-tag">Dokumentasi</span>
+              <h4><a href="#absensi">Absensi Kunjungan Perpustakaan</a></h4>
+              <p>Kunjungan kedua ke Dinas Perpustakaan dan Kearsipan Daerah Kota Ambon — sesi wawancara bersama pegawai perpustakaan pada <strong>Rabu 17 Juni 2026</strong> dalam rangka pengambilan data tugas Analisis Berorientasi Objek.</p>
+              <div class="course_meta d-flex align-items-center">
+                <span><i class="fas fa-calendar-check"></i> Rabu 17 Juni 2026</span>
+                <span><i class="fas fa-camera"></i> Dokumentasi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="registration_area">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <h1 class="stat-title">Statistik Layanan Digital</h1>
+          <p class="stat-desc">
+            Data berdasarkan hasil wawancara di Dinas Perpustakaan dan Kearsipan Daerah Kota Ambon pada
+            <strong style="color:#17c4738f;">17 Juni 2026</strong>
+          </p>
+          <div class="row">
+            <div class="col-6 col-md-3 clockinner">
+              <span class="stat-num">13.539</span>
+              <span class="smalltext">Total Anggota</span>
+            </div>
+            <div class="col-6 col-md-3 clockinner">
+              <span class="stat-num">160.238</span>
+              <span class="smalltext">Koleksi Digital</span>
+            </div>
+            <div class="col-6 col-md-3 clockinner">
+              <span class="stat-num">200</span>
+              <span class="smalltext">Peminjaman/Bulan</span>
+            </div>
+            <div class="col-6 col-md-3 clockinner">
+              <span class="stat-num">80</span>
+              <span class="smalltext">Opac/Hari</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 offset-lg-1 mt-5 mt-lg-0">
+          <div class="register_form">
+            <h3>Nama Pengunjung</h3>
+            <p class="form-desc">Daftarkan nama pengunjung di sini</p>
+            <div class="form_area">
+              <input placeholder="Nama Lengkap" type="text"/>
+              <input placeholder="No. Telepon" type="tel"/>
+              <input placeholder="Email" type="email"/>
+              <div class="text-center">
+                <button class="primary-btn" onclick="alert('Terima kasih telah mendaftar!')">Submit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="absensi_area" id="absensi">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <div class="main_title">
+            <h2 class="mb-3">Absensi Kunjungan</h2>
+            <p>Foto dokumentasi kunjungan pertama ke Dinas Perpustakaan dan Kearsipan Daerah Kota Ambon &mdash; Selasa 19 Juli 2026</p>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-center mt-4">
+        <div class="col-lg-10 text-center">
+          <img
+            class="absensi-img"
+            src="kunjungan pertama.jpg.jpeg"
+            alt="Absensi Kunjungan Perpustakaan"
+            onerror="this.style.display='none'; document.getElementById('absensi-fb').style.display='block'"/>
+          <div id="absensi-fb" class="absensi-fallback" style="display:none;">
+            <i class="fas fa-image fa-4x mb-3"></i>
+            <p class="mb-0 text-muted">Foto Absensi Kunjungan</p>
+            <small class="text-muted">Rabu 17 Juni 2026</small>
+          </div>
+          <p class="mt-3 text-muted" style="font-size:0.84rem;">
+            <i class="fas fa-info-circle mr-1" style="color:#17c4738f;"></i>
+            Kunjungan dalam rangka pengambilan data tugas Analisis Berorientasi Objek
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trainer_area">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <div class="main_title">
+            <h2 class="mb-3">Penyusun Laporan</h2>
+            <p>Mahasiswa yang terlibat dalam kegiatan kunjungan dan penyusunan laporan ini</p>
+          </div>
+        </div>
+      </div>
+      <div class="row justify-content-center mt-4">
+        <div class="col-lg-3 col-md-6 single-trainer">
+          <div class="thumb d-flex justify-content-center">
+            <img src="https://ui-avatars.com/api/?name=Ijah Zestika Seknun&background=b8860b&color=fff&size=200&bold=true" alt="Ijah zestika Seknun"/>
+          </div>
+          <div class="meta-text">
+            <h4>Ijah Zestika Seknun</h4>
+            <p class="designation">NIM: 240208007</p>
+            <p style="font-size:0.82rem; color:#999; margin-bottom:10px;">Penyusun Utama</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="testimonial_area" id="kesimpulan">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+          <div class="main_title">
+            <h2 class="mb-3">Profil &amp; Sistem Informasi — Lengkap</h2>
+            <p>Penjelasan detail berdasarkan data dari kunjungan dan wawancara langsung</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi_item" id="profil-detail">
+        <div class="row align-items-start">
+          <div class="col-lg-4 col-md-5 mb-3 mb-md-0">
+            <img src="Perpustakaan arsip.jpg.jpeg" alt="Gedung Perpustakaan"
+              onerror="this.src='https://via.placeholder.com/400x300?text=Foto+Gedung'"/>
+          </div>
+          <div class="col-lg-8 col-md-7">
+            <div class="testi_text">
+              <h4><i class="fas fa-landmark mr-2" style="color:#17c4738f;"></i>Profil Perpustakaan</h4>
+              <p>Lembaga ini berawal dari Perpustakaan Negeri Ambon yang didirikan pada 1 Agustus 1956 berdasarkan Surat Keputusan Menteri Pendidikan, Pengajaran, dan Kebudayaan RI Nomor 46766/S tanggal 25 Juli 1956. Sejak berdiri, lembaga ini mengalami beberapa kali perubahan nama dan status kelembagaan — mulai dari Perpustakaan Wilayah Depdikbud (1978), Perpustakaan Daerah Maluku (1989), hingga Badan Perpustakaan dan Arsip Daerah Provinsi Maluku (2009). Status kelembagaannya kemudian ditingkatkan menjadi Dinas Perpustakaan dan Kearsipan Provinsi Maluku pada 3 Januari 2017, mengikuti Peraturan Pemerintah Nomor 18 Tahun 2016 tentang Perangkat Daerah, sejalan dengan penguatan otonomi daerah</p>
+              <p><strong># Perkembangan Nama dan Organisasi</strong></p>
+              <ul class="info-list">
+                <li><strong>1. Tahun 1956:</strong>1956 (Pendirian Perpustakaan Negeri Ambon): Mengikuti penerbitan Surat Keputusan Menteri Pendidikan, Pengajaran, dan Kebudayaan RI Nomor 46766/S tanggal 25 Juli 1956, fondasi awal lembaga resmi diletakkan. Berlokasi di ibu kota Maluku, status kelembagaannya resmi disahkan sebagai "Perpustakaan Negeri Ambon" per 1 Agustus 1956 untuk memulai layanan literasi perdana di wilayah tersebut</li>
+                <li><strong>2. Tahun 1978:</strong>1978 (Perubahan Menjadi Perpustakaan Wilayah Depdikbud): Mengikuti pemberlakuan SK Menteri Pendidikan dan Kebudayaan RI Nomor 0199/O/1978 tanggal 23 Juni 1978, koordinasi pembinaan perpustakaan daerah diperluas. Berpusat di Kota Ambon, status kelembagaannya resmi ditingkatkan menjadi "Perpustakaan Wilayah Departemen Pendidikan dan Kebudayaan Provinsi Maluku" per Juni 1978 untuk melaksanakan fungsi pembina teknis perpustakaan regional.</li>
+                <li><strong>3. Tahun 1989:</strong>1989 (Perubahan Menjadi Perpustakaan Daerah Maluku): Mengikuti pemberlakuan Keputusan Presiden (Keppres) RI Nomor 11 Tahun 1989 tentang Perpustakaan Nasional RI tanggal 6 Maret 1989, struktur instansi ditarik ke pusat. Berkedudukan di wilayah Maluku, status kelembagaannya resmi dialihkan menjadi instansi vertikal bernama "Perpustakaan Daerah Maluku" per Maret 1989 untuk menyelaraskan program literasi berskala nasional</li>
+                <li><strong>4. Tahun 2009:</strong>2009 (Pembentukan Badan Perpustakaan dan Arsip): Mengikuti pemberlakuan Peraturan Daerah (PERDA) Provinsi Maluku Nomor 04 Tahun 2007 tanggal 18 Juni 2007, manajemen kearsipan dan dokumentasi wilayah disatukan. Beroperasi di Kota Ambon, status kelembagaannya resmi dilebur dari instansi vertikal menjadi Lembaga Teknis Daerah berbentuk "Badan Perpustakaan dan Arsip Daerah Provinsi Maluku" per 2 Januari 2009 untuk melaksanakan otonomi pengelolaan arsip secara terpadu.</li>
+                <li><strong>5. Tahun 2017:</strong>2017 (Peningkatan Status Menjadi Dinas): Mengikuti pemberlakuan PP Nomor 18 Tahun 2016 tentang Perangkat Daerah tanggal 15 Juni 2016, struktur kelembagaan dirombak. Baik di tingkat Provinsi Maluku maupun Kota Ambon, status kelembagaannya resmi ditingkatkan dari berbentuk "Badan" atau "Kantor" menjadi "Dinas Perpustakaan dan Kearsipan Provinsi Maluku" per 3 Januari 2017 untuk melaksanakan urusan otonomi daerah penuh.</li>
+                <li><strong>6. Era Otonomi Daerah:</strong>Memasuki era otonomi daerah, kewenangan pengelolaan perpustakaan dan kearsipan di Provinsi Maluku dialihkan penuh ke pemerintah daerah, sejalan dengan Peraturan Pemerintah Nomor 18 Tahun 2016 tentang Perangkat Daerah. Lembaga yang sebelumnya berbentuk "Badan" resmi ditingkatkan statusnya menjadi Dinas Perpustakaan dan Kearsipan Provinsi Maluku per 3 Januari 2017. Sejak itu, Dinas Perpustakaan dan Kearsipan Provinsi Maluku berfungsi sebagai institusi pengelola koleksi karya tulis, cetak, dan rekam untuk keperluan pendidikan, penelitian, dan pelestarian kebudayaan, sekaligus menjalankan pembinaan teknis kepustakaan dan layanan kearsipan daerah secara terpadu di wilayah Maluku.</li>
+              </ul>
+              <p class="mt-3"><strong># Fungsi dan Lokasi</strong><br>
+                Dinas Perpustakaan dan Kearsipan Daerah Kota Ambon Provinsi Maluku pada dasarnya melayani kebutuhan informasi, pendidikan, penelitian, pelestarian budaya, dan rekreasi masyarakat di tingkat provinsi, berlokasi di Jl. A.Y. Patty No. 2, Kota Ambon, Provinsi Maluku.
+        </div>
+      </div>
+
+      <div class="testi_item" id="sistem-detail">
+        <div class="testi_text">
+          <h4><i class="fas fa-laptop-code mr-2" style="color:#17c4738f;"></i>Sistem Informasi</h4>
+          <div class="sistem-info-text">
+            <p>Dalam menjalankan operasionalnya, Dinas Perpustakaan dan Kearsipan Kota Ambon mengandalkan INLISLite sebagai tulang punggung sistem otomasi perpustakaan. Pemanfaatan aplikasi ini sejalan dengan kebijakan standarisasi layanan kepustakaan nasional yang diterapkan di berbagai daerah, mencakup pengelolaan koleksi, administrasi keanggotaan, hingga proses transaksi peminjaman secara digital. Secara fungsional, sistem ini memungkinkan seluruh rangkaian layanan perpustakaan—mulai dari pengolahan bahan pustaka hingga sirkulasi mandiri—berjalan secara otomatis, sehingga mempermudah kinerja instansi dalam melayani pemustaka. Dari sisi teknis, INLISLite Versi 3 yang dipakai bersifat standalone (mandiri) dan berfokus pada otomasi manajemen perpustakaan, sehingga belum terhubung langsung dengan sistem kearsipan pemerintahan seperti SRIKANDI maupun aplikasi baca digital iAmbonManise. Sebagai gantinya, Dinas Perpustakaan dan Kearsipan Kota Ambon lebih condong pada sistem perpustakaan digital berbasis iMaluku.</p>
+            <p>Berdasarkan hasil wawancara pada Rabu, 17 Juni 2026, ditemukan bahwa penanganan gangguan sistem melibatkan beberapa pihak sesuai tingkatannya: teknisi (Super Admin) untuk aspek teknis, Kepala Bidang Layanan untuk sisi operasional, hingga Kepala Dinas untuk kebijakan. Sebagai langkah antisipasi, instansi ini rutin melakukan backup data setiap bulan agar gangguan dapat ditangani dengan cepat tanpa kehilangan data penting.</p>
+            <p>Berdasarkan hasil wawancara pada Selasa, 28 April 2026, ditemukan bahwa penanganan gangguan sistem melibatkan beberapa pihak sesuai tingkatannya: teknisi (Super Admin) untuk aspek teknis, Kepala Bidang Layanan untuk sisi operasional, hingga Kepala Dinas untuk kebijakan. Sebagai langkah antisipasi, instansi ini rutin melakukan backup data setiap bulan agar gangguan dapat ditangani dengan cepat tanpa kehilangan data penting.</p>
+            <p>Salah satu alasan pemilihan sistem ini adalah dukungannya terhadap teknologi QR Code, khususnya untuk verifikasi identitas pengunjung serta akses koleksi digital melalui portal. Pada kartu anggota digital, QR Code berfungsi menggantikan nomor ID fisik guna mempercepat proses absensi maupun transaksi sirkulasi di meja layanan</p>
+            <p>Sistem ini juga terhubung dengan media sosial, memberi keleluasaan bagi anggota untuk berbagi konten seperti resensi buku atau pemberian rating bintang. Konten tersebut dapat otomatis terbagikan ke akun media sosial pribadi pengguna, yang secara tidak langsung berfungsi sebagai sarana promosi perpustakaan. Selain itu, integrasi ini memungkinkan sistem menghasilkan laporan otomatis—baik harian, bulanan, maupun tahunan—sekaligus mendorong peningkatan jumlah anggota dan peminjam</p>
+            <p>Penerapan sistem informasi digital ini memberi pengaruh cukup besar terhadap peningkatan interaksi masyarakat dengan perpustakaan, meski masih menghadapi kendala infrastruktur di daerah. Mengacu pada data perkembangan literasi dan layanan digital di Ambon, kehadiran INLISLite Versi 3 bersama aplikasi iAmbonManise berhasil mengurangi hambatan akses fisik. Masyarakat kini bisa memantau koleksi dan membaca e-book tanpa perlu datang langsung, sebuah kemudahan yang turut menarik minat generasi Z dan milenial yang cenderung menyukai layanan serba praktis.</p>
+          <p></p>Saat ini, Dinas Perpustakaan dan Kearsipan Kota Ambon tercatat memiliki lebih dari 13.539 anggota, dengan rata-rata transaksi peminjaman digital per bulan berkisar 200 peminjam. Jumlah koleksi yang telah terdigitalisasi mencapai sekitar 160.230 koleksi, sementara alokasi anggaran IT terhadap total anggaran perpustakaan berada di kisaran 0,5%. Adapun jumlah pengunjung yang mengakses OPAC setiap harinya rata-rata mencapai ±80 orang</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="testi_item">
+        <div class="testi_text">
+          <h4><i class="fas fa-camera mr-2" style="color:#b17c4738f;"></i>Absensi</h4>
+        </div>
+        <div class="text-center mt-3">
+          <img
+            src="Knjngan pertamaa.jpg.jpeg"
+            alt="Absensi Kunjungan"
+            style="max-width:100%; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.12);"
+            onerror="this.style.display='none'"/>
+         </div>
+       </div>
+   </div>
+</div> 
+      <div class="testi_item">
+        <div class="testi_text">
+          <h4><i class="fas fa-check-circle mr-2" style="color:#17c4738f;"></i>Kesimpulan</h4>
+          <ul class="info-list">
+            <li>✅ Sistem informasi yang berlaku di Dinas Perpustakaan Kearsipan Daerah Kota Ambon (Provinsi Maluku) melalui <strong>INLISLite Versi 3 (Digital)</strong></li>
+            <li>🌐 Alamat website: <a href="dispusip.malukuprof.go.id" target="_blank" style="color:#17c4738f; font-weight:600;">dispusip.malukuprof.go.id</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="testi_item">
+        <h4 class="mb-3"><i class="fas fa-map-marker-alt mr-2" style="color:#17c4738f;"></i>Lokasi Dinas Perpustakaan dan Kearsipan Daerah Provinsi Maluku</h4>
+        <div class="maps_area">
+          <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1090.7062846551944!2d128.1803418672515!3d-3.6948399483647276!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d6ce951f72e9e4d%3A0xe1f59afe260eae9d!2sDinas%20Perpustakaan%20Dan%20Arsip%20Daerah%20Provinsi%20Maluku!5e0!3m2!1sen!2sid!4v1781933312494!5m2!1sen!2sid"
+          width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8 col-sm-12">
+          <p>
+                      &copy; <span id="year"></span> &nbsp;<strong style="color:#fff;">Ijah Zestika Seknun</strong> &mdash; NIM:240208007
+                      &nbsp;|&nbsp; Analisis Berorientasi Objek
+                      &nbsp;|&nbsp; <a href="dispusip.malukuprof.go.id" target="_blank">dispusip.malukuprof.go.id</a>
+          </p>
+        </div>
+        <div class="col-lg-4 col-sm-12 footer-social text-lg-right text-center mt-2 mt-lg-0">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' });
+        }
+      });
+    });
+    window.addEventListener('scroll', function() {
+      var sections = document.querySelectorAll('section[id], div[id]');
+      var scrollPos = window.scrollY + 100;
+      sections.forEach(function(section) {
+        if (section.offsetTop <= scrollPos && section.offsetTop + section.offsetHeight > scrollPos) {
+          document.querySelectorAll('.navbar-nav .nav-item').forEach(function(li) { li.classList.remove('active'); });
+          var active = document.querySelector('.nav-link[href="#' + section.id + '"]');
+          if (active) active.parentElement.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
